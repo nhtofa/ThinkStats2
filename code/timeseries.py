@@ -383,7 +383,7 @@ def FillMissing(daily, span=30):
     dates = pandas.date_range(daily.index.min(), daily.index.max())
     reindexed = daily.reindex(dates)
 
-    ewma = pandas.ewma(reindexed.ppg, span=span)
+    ewma = reindexed.ppg.ewm(span=span).mean()
 
     resid = (reindexed.ppg - ewma).dropna()
     fake_data = ewma + thinkstats2.Resample(resid, len(reindexed))
@@ -520,14 +520,14 @@ def PlotRollingMean(daily, name):
 
     thinkplot.PrePlot(cols=2)
     thinkplot.Scatter(reindexed.ppg, s=15, alpha=0.1, label=name)
-    roll_mean = pandas.rolling_mean(reindexed.ppg, 30)
+    roll_mean = reindexed.ppg.rolling(30).mean()
     thinkplot.Plot(roll_mean, label='rolling mean')
     pyplot.xticks(rotation=30)
     thinkplot.Config(ylabel='price per gram ($)')
 
     thinkplot.SubPlot(2)
     thinkplot.Scatter(reindexed.ppg, s=15, alpha=0.1, label=name)
-    ewma = pandas.ewma(reindexed.ppg, span=30)
+    ewma = reindexed.ppg.ewm(span=30).mean()
     thinkplot.Plot(ewma, label='EWMA')
     pyplot.xticks(rotation=30)
     thinkplot.Save(root='timeseries10',

@@ -119,7 +119,7 @@ def MakeSurvivalFromSeq(values, label=''):
     counter = Counter(values)
     ts, freqs = zip(*sorted(counter.items()))
     ts = np.asarray(ts)
-    ps = np.cumsum(freqs, dtype=np.float)
+    ps = np.cumsum(freqs, dtype=float)
     ps /= ps[-1]
     ss = 1 - ps
     return SurvivalFunction(ts, ss, label)
