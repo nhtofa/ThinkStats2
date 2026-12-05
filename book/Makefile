@@ -27,16 +27,13 @@ distrib:
 	mkdir dist
 	rsync -a thinkstats2.pdf html dist
 	# rsync -a figs/*.fig figs/*.eps dist/tex/figs
-	rsync -a dist/* $(DEST)
-	chmod -R o+r $(DEST)/*
-	cd $(DEST)/..; sh back
+	rsync -a --chmod=o+rX -- dist/* "$(DEST)/"
+	cd "$(DEST)/.." && sh ./back
 
 plastex:
 	# Before running plastex, we need the current directory in PYTHONPATH
 	# export PYTHONPATH=$PYTHONPATH:.
-	rm -rf /home/downey/thinkstats/trunk/book/.svn
 	plastex --renderer=DocBook --theme=book --image-resolution=300 --filename=book.xml book.tex
-	rm -rf /home/downey/thinkstats/trunk/book/.svn
 
 xxe:
 	xmlcopyeditor ~/thinkstats/trunk/ThinkStats2/book/book/book.xml &

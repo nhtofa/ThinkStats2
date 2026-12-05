@@ -31,8 +31,8 @@ git:
 DEST = /home/downey/public_html/greent/thinkstats2
 
 distrib:
-	rsync *.html $(DEST)
-	cd /home/downey/public_html/greent; sh back
+	rsync -- *.html "$(DEST)/"
+	cd "$(DEST)/.." && sh ./back
 
 FIGS = observed_speeds.* \
 pareto_cdf.* \
